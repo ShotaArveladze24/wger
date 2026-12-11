@@ -86,3 +86,5 @@ class HubLoginMiddleware:
         if changed:
             user.save()
         login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+        # wger's WgerAuthenticationMiddleware (later in the chain) reads the user Django cached for this request
+        request._cached_user = user
