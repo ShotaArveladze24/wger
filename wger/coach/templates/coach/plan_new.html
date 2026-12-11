@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block header %}<link rel="stylesheet" href="{% static 'coach/coach.css' %}">{% endblock %}
+{% block title %}{% translate "Create my plan" %}{% endblock %}
+{% block content %}
+{% with coach_tab='plan' %}{% include "coach/_nav.html" %}{% endwith %}
+<form method="post" class="coach-wizard">
+    {% csrf_token %}
+    <fieldset class="mb-4">
+        <legend>{% translate "1. Your level" %}</legend>
+        <div class="coach-choices">
+            <label><input type="radio" name="level" value="beginner" {% if answers.level == 'beginner' %}checked{% endif %}>
+                <span><strong>{% translate "Beginner" %}</strong><small>{% translate "New to training, or back after a long break." %}</small></span></label>
+            <label><input type="radio" name="level" value="intermediate" {% if answers.level == 'intermediate' %}checked{% endif %}>
+                <span><strong>{% translate "Intermediate" %}</strong><small>{% translate "Training regularly for 6 months or more, you know the main exercises." %}</small></span></label>
+        </div>
+    </fieldset>
+    <fieldset class="mb-4">
+        <legend>{% translate "2. Your goal" %}</legend>
+        <div class="coach-choices">
+            <label><input type="radio" name="goal" value="muscle" {% if answers.goal == 'muscle' %}checked{% endif %}>
+                <span><strong>{% translate "Build muscle" %}</strong><small>{% translate "8-12 reps, moderate rest." %}</small></span></label>
+            <label><input type="radio" name="goal" value="strength" {% if answers.goal == 'strength' %}checked{% endif %}>
+                <span><strong>{% translate "Get stronger" %}</strong><small>{% translate "Fewer reps, heavier weights, longer rest." %}</small></span></label>
+            <label><input type="radio" name="goal" value="fitness" {% if answers.goal == 'fitness' %}checked{% endif %}>
+                <span><strong>{% translate "Get fit and lose fat" %}</strong><small>{% translate "More reps, short rest, some cardio." %}</small></span></label>
+        </div>
+    </fieldset>
+    <fieldset class="mb-4">
+        <legend>{% translate "3. Where you train" %}</legend>
+        <div class="coach-choices">
+            <label><input type="radio" name="equipment" value="bodyweight" {% if answers.equipment == 'bodyweight' %}checked{% endif %}>
+                <span><strong>{% translate "No equipment" %}</strong><small>{% translate "At home, bodyweight only (a chair or table helps)." %}</small></span></label>
+            <label><input type="radio" name="equipment" value="dumbbells" {% if answers.equipment == 'dumbbells' %}checked{% endif %}>
+                <span><strong>{% translate "Dumbbells at home" %}</strong><small>{% translate "A pair of dumbbells and a bench or sturdy chair." %}</small></span></label>
+            <label><input type="radio" name="equipment" value="gym" {% if answers.equipment == 'gym' %}checked{% endif %}>
+                <span><strong>{% translate "Gym" %}</strong><small>{% translate "Barbells, machines and cables." %}</small></span></label>
+        </div>
+    </fieldset>
+    <fieldset class="mb-4">
+        <legend>{% translate "4. How often" %}</legend>
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label class="form-label">{% translate "Training days per week" %}</label>
+                <select name="days" class="form-select">
+                    {% for d in days_choices %}<option value="{{ d }}" {% if answers.days == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label">{% translate "Length of the plan (weeks)" %}</label>
+                <select name="weeks" class="form-select">
+                    <option value="4" {% if answers.weeks == 4 %}selected{% endif %}>4</option>
+                    <option value="6" {% if answers.weeks == 6 %}selected{% endif %}>6</option>
+                    <option value="8" {% if answers.weeks == 8 %}selected{% endif %}>8</option>
+                    <option value="12" {% if answers.weeks == 12 %}selected{% endif %}>12</option>
+                </select>
+            </div>
+        </div>
+    </fieldset>
+    <button type="submit" class="btn btn-primary btn-lg">{% translate "Create my plan" %}</button>
+    <p class="text-muted small mt-3">{% translate "The plan becomes a normal routine: you can change exercises, sets and reps afterwards, log your workouts and follow it in the gym mode." %}</p>
+</form>
+{% endblock %}

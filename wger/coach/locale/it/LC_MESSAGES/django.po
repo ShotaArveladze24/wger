@@ -1,0 +1,368 @@
+# Italian translation of the Pineapple coach (wger fork).
+msgid ""
+msgstr ""
+"Project-Id-Version: wger-coach\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "How to do it"
+msgstr "Come si esegue"
+
+msgid "Full exercise page (muscles, variations)"
+msgstr "Scheda completa dell'esercizio (muscoli, varianti)"
+
+msgid "Videos"
+msgstr "Video"
+
+msgid "Remove this video"
+msgstr "Rimuovi questo video"
+
+msgid "No video yet for this exercise: find one below."
+msgstr "Ancora nessun video per questo esercizio: cercane uno qui sotto."
+
+msgid "Add a video"
+msgstr "Aggiungi un video"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Suggest videos"
+msgstr "Suggerisci video"
+
+msgid "Use for this exercise"
+msgstr "Usa per questo esercizio"
+
+msgid "YouTube found nothing (or could not be reached). Paste a link instead."
+msgstr "YouTube non ha trovato nulla (o non è raggiungibile). Incolla un link."
+
+msgid "Italian"
+msgstr "Italiano"
+
+msgid "English"
+msgstr "Inglese"
+
+msgid "Other / no speech"
+msgstr "Altra lingua / senza parlato"
+
+msgid "Add link"
+msgstr "Aggiungi link"
+
+msgid "Search YouTube"
+msgstr "Cerca su YouTube"
+
+msgid "Exercise videos"
+msgstr "Video degli esercizi"
+
+msgid "Nothing found."
+msgstr "Nessun risultato."
+
+msgid "Search all exercises, e.g. squat, panca, curl…"
+msgstr "Cerca tra tutti gli esercizi, es. squat, panca, curl…"
+
+msgid "Coach"
+msgstr "Coach"
+
+msgid "Create my plan"
+msgstr "Crea il mio piano"
+
+msgid "A personal routine for beginners or intermediates, in one minute."
+msgstr "Una scheda personalizzata per principianti o intermedi, in un minuto."
+
+msgid "My playlists"
+msgstr "Le mie playlist"
+
+msgid "Collect YouTube videos to follow during your workouts."
+msgstr "Raccogli i video di YouTube da seguire durante gli allenamenti."
+
+msgid "My plans"
+msgstr "I miei piani"
+
+msgid "No plan yet."
+msgstr "Ancora nessun piano."
+
+msgid "Create one now"
+msgstr "Creane uno ora"
+
+msgid "No playlist yet."
+msgstr "Ancora nessuna playlist."
+
+msgid "Open the routine"
+msgstr "Apri la scheda"
+
+msgid "Make a playlist with all the videos"
+msgstr "Crea una playlist con tutti i video"
+
+msgid "Rest day"
+msgstr "Giorno di riposo"
+
+msgid "Play video"
+msgstr "Riproduci video"
+
+msgid "1. Your level"
+msgstr "1. Il tuo livello"
+
+msgid "Beginner"
+msgstr "Principiante"
+
+msgid "New to training, or back after a long break."
+msgstr "Hai appena iniziato, o riprendi dopo una lunga pausa."
+
+msgid "Intermediate"
+msgstr "Intermedio"
+
+msgid "Training regularly for 6 months or more, you know the main exercises."
+msgstr "Ti alleni con regolarità da almeno 6 mesi e conosci gli esercizi principali."
+
+msgid "2. Your goal"
+msgstr "2. Il tuo obiettivo"
+
+msgid "Build muscle"
+msgstr "Aumentare la massa muscolare"
+
+msgid "8-12 reps, moderate rest."
+msgstr "8-12 ripetizioni, recupero moderato."
+
+msgid "Get stronger"
+msgstr "Diventare più forte"
+
+msgid "Fewer reps, heavier weights, longer rest."
+msgstr "Meno ripetizioni, carichi più pesanti, recuperi più lunghi."
+
+msgid "Get fit and lose fat"
+msgstr "Tornare in forma e dimagrire"
+
+msgid "More reps, short rest, some cardio."
+msgstr "Più ripetizioni, recuperi brevi, un po' di cardio."
+
+msgid "3. Where you train"
+msgstr "3. Dove ti alleni"
+
+msgid "No equipment"
+msgstr "Senza attrezzi"
+
+msgid "At home, bodyweight only (a chair or table helps)."
+msgstr "A casa, a corpo libero (una sedia o un tavolo aiutano)."
+
+msgid "Dumbbells at home"
+msgstr "Manubri a casa"
+
+msgid "A pair of dumbbells and a bench or sturdy chair."
+msgstr "Un paio di manubri e una panca o una sedia robusta."
+
+msgid "Gym"
+msgstr "Palestra"
+
+msgid "Barbells, machines and cables."
+msgstr "Bilancieri, macchine e cavi."
+
+msgid "4. How often"
+msgstr "4. Quanto spesso"
+
+msgid "Training days per week"
+msgstr "Giorni di allenamento a settimana"
+
+msgid "Length of the plan (weeks)"
+msgstr "Durata del piano (settimane)"
+
+msgid "The plan becomes a normal routine: you can change exercises, sets and reps afterwards, log your workouts and follow it in the gym mode."
+msgstr "Il piano diventa una normale scheda: potrai cambiare esercizi, serie e ripetizioni, registrare gli allenamenti e seguirla in modalità palestra."
+
+msgid "Open the whole playlist on YouTube"
+msgstr "Apri tutta la playlist su YouTube"
+
+msgid "exercise"
+msgstr "esercizio"
+
+msgid "This playlist is empty: add videos from an exercise page, or search below."
+msgstr "Questa playlist è vuota: aggiungi video dalla pagina di un esercizio o cercali qui sotto."
+
+msgid "Add videos"
+msgstr "Aggiungi video"
+
+msgid "Add"
+msgstr "Aggiungi"
+
+msgid "Rename or delete"
+msgstr "Rinomina o elimina"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Delete playlist"
+msgstr "Elimina playlist"
+
+msgid "Move up"
+msgstr "Sposta su"
+
+msgid "Move down"
+msgstr "Sposta giù"
+
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgid "Delete this playlist?"
+msgstr "Eliminare questa playlist?"
+
+msgid "New playlist"
+msgstr "Nuova playlist"
+
+msgid "Create"
+msgstr "Crea"
+
+msgid "Name, e.g. Legs day"
+msgstr "Nome, es. Giorno gambe"
+
+msgid "Description (optional)"
+msgstr "Descrizione (facoltativa)"
+
+msgid "New plan"
+msgstr "Nuovo piano"
+
+msgid "Add to playlist…"
+msgstr "Aggiungi a playlist…"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Full body A"
+msgstr "Full body A"
+
+msgid "Full body B"
+msgstr "Full body B"
+
+msgid "Full body C"
+msgstr "Full body C"
+
+msgid "Upper body A"
+msgstr "Parte alta A"
+
+msgid "Lower body A"
+msgstr "Parte bassa A"
+
+msgid "Upper body B"
+msgstr "Parte alta B"
+
+msgid "Lower body B"
+msgstr "Parte bassa B"
+
+msgid "Push"
+msgstr "Spinta"
+
+msgid "Pull"
+msgstr "Trazione"
+
+msgid "Legs"
+msgstr "Gambe"
+
+#, python-format
+msgid "Made by the plan wizard: %(level)s, %(goal)s, %(kit)s, %(days)d days a week."
+msgstr "Creato dalla procedura guidata: %(level)s, %(goal)s, %(kit)s, %(days)d giorni a settimana."
+
+msgid "Warm up for 5-10 minutes before each session (brisk walk, bike, mobility)."
+msgstr "Riscaldati per 5-10 minuti prima di ogni seduta (camminata veloce, bici, mobilità)."
+
+msgid "Choose a weight you can lift for the lower number of reps with good form. When you reach the higher number in every set, add a little weight next time."
+msgstr "Scegli un carico che riesci a sollevare con una buona tecnica per il numero minimo di ripetizioni. Quando arrivi al numero massimo in tutte le serie, la volta dopo aumenta un po' il peso."
+
+msgid "Focus on learning the movements: watch the videos and stop 2-3 reps before failure."
+msgstr "Concentrati sull'imparare i movimenti: guarda i video e fermati 2-3 ripetizioni prima del cedimento."
+
+msgid "RiR = reps in reserve: finish each set with that many reps still in the tank."
+msgstr "RiR = ripetizioni di riserva: chiudi ogni serie con ancora quel numero di ripetizioni in canna."
+
+msgid "Rest days matter: sleep well and walk on rest days. Stop if you feel pain."
+msgstr "I giorni di riposo contano: dormi bene e cammina nei giorni di riposo. Fermati se senti dolore."
+
+msgid "Upper/Lower+PPL"
+msgstr "Alta/Bassa+PPL"
+
+msgid "Upper/Lower"
+msgstr "Alta/Bassa"
+
+msgid "Full body"
+msgstr "Full body"
+
+#, python-format
+msgid "%(split)s %(days)d×/week"
+msgstr "%(split)s %(days)d×/sett."
+
+msgid "Please answer every question."
+msgstr "Rispondi a tutte le domande."
+
+msgid "The exercise database is still being downloaded. Try again in a few minutes."
+msgstr "Il database degli esercizi è ancora in download. Riprova tra qualche minuto."
+
+msgid "Your plan is ready. It is also in Training → Routines."
+msgstr "Il tuo piano è pronto. Lo trovi anche in Allenamento → Schede."
+
+msgid "My plan"
+msgstr "Il mio piano"
+
+msgid "Videos for every exercise of my plan"
+msgstr "Video di tutti gli esercizi del mio piano"
+
+#, python-format
+msgid "Playlist created with %(n)d videos."
+msgstr "Playlist creata con %(n)d video."
+
+msgid "Results"
+msgstr "Risultati"
+
+msgid "Dumbbells and kettlebells"
+msgstr "Manubri e kettlebell"
+
+msgid "proper form"
+msgstr "esecuzione corretta"
+
+msgid "That is not a YouTube link."
+msgstr "Questo non è un link di YouTube."
+
+msgid "YouTube does not allow this video to be shown here, or it does not exist."
+msgstr "YouTube non permette di mostrare qui questo video, oppure non esiste."
+
+msgid "This video is already there."
+msgstr "Questo video c'è già."
+
+msgid "Video added."
+msgstr "Video aggiunto."
+
+msgid "Video removed."
+msgstr "Video rimosso."
+
+msgid "Give the playlist a name."
+msgstr "Dai un nome alla playlist."
+
+msgid "Saved."
+msgstr "Salvato."
+
+msgid "My playlist"
+msgstr "La mia playlist"
+
+#, python-format
+msgid "Added to \"%(name)s\"."
+msgstr "Aggiunto a \"%(name)s\"."
+
+msgid "Playlist deleted."
+msgstr "Playlist eliminata."
+
+#, python-format
+msgid "rest %(s)s s"
+msgstr "recupero %(s)s s"
+
+#, python-format
+msgid "%(n)s video"
+msgid_plural "%(n)s videos"
+msgstr[0] "%(n)s video"
+msgstr[1] "%(n)s video"
+
+#, python-format
+msgid "%(n)s YouTube video showing how to do the exercises."
+msgid_plural "%(n)s YouTube videos showing how to do the exercises."
+msgstr[0] "%(n)s video di YouTube che mostra come eseguire gli esercizi."
+msgstr[1] "%(n)s video di YouTube che mostrano come eseguire gli esercizi."

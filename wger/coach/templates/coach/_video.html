@@ -1,0 +1,29 @@
+{% load i18n %}
+{# A YouTube video: thumbnail that turns into the player when clicked, plus "add to playlist". #}
+<div class="coach-video card mb-3">
+    <button type="button" class="coach-thumb" data-yt="{{ vid }}" aria-label="{% translate 'Play video' %}">
+        <img src="https://i.ytimg.com/vi/{{ vid }}/mqdefault.jpg" alt="" loading="lazy">
+        <span class="coach-play">▶</span>
+    </button>
+    <div class="card-body p-2">
+        <div class="small fw-semibold">{{ title|default:vid }}</div>
+        <div class="small text-muted">{{ channel }}{% if length %} · {{ length }}{% endif %}{% if lang %} · {{ lang|upper }}{% endif %}</div>
+        {% if show_add %}
+        <form method="post" action="{% url 'coach:playlist-add' %}" class="d-flex gap-1 mt-2 coach-add">
+            {% csrf_token %}
+            <input type="hidden" name="video" value="{{ vid }}">
+            <input type="hidden" name="title" value="{{ title }}">
+            <input type="hidden" name="channel" value="{{ channel }}">
+            {% if exercise_id %}<input type="hidden" name="exercise" value="{{ exercise_id }}">{% endif %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <select name="playlist" class="form-select form-select-sm" required>
+                <option value="" disabled selected>{% translate "Add to playlist…" %}</option>
+                {% for p in playlists %}<option value="{{ p.pk }}">{{ p.name }}</option>{% endfor %}
+                <option value="new">{% translate "New playlist" %}</option>
+            </select>
+            <input type="hidden" name="new_name" value="">
+            <button class="btn btn-sm btn-outline-primary" type="submit">+</button>
+        </form>
+        {% endif %}
+    </div>
+</div>

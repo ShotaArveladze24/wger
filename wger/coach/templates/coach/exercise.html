@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block header %}<link rel="stylesheet" href="{% static 'coach/coach.css' %}"><script src="{% static 'coach/coach.js' %}" defer></script>{% endblock %}
+{% block title %}{{ name }}{% endblock %}
+{% block content %}
+{% with coach_tab='exercises' %}{% include "coach/_nav.html" %}{% endwith %}
+<div class="row g-3 mb-3">
+    {% if image %}<div class="col-sm-4"><img class="img-fluid rounded" src="{{ image }}" alt=""></div>{% endif %}
+    <div class="col">
+        {% if cues %}
+        <h5>{% translate "How to do it" %}</h5>
+        <ol>{% for c in cues %}<li>{{ c }}</li>{% endfor %}</ol>
+        {% elif description %}
+        <div class="small">{{ description|striptags|truncatewords:120 }}</div>
+        {% endif %}
+        <a class="small" href="{{ wger_url }}">{% translate "Full exercise page (muscles, variations)" %} →</a>
+    </div>
+</div>
+
+<h4>{% translate "Videos" %}</h4>
+{% if videos %}
+<div class="row g-3">
+    {% for v in videos %}
+    <div class="col-sm-6 col-lg-4">
+        {% include "coach/_video.html" with vid=v.youtube_id title=v.title channel=v.channel lang=v.language exercise_id=exercise.pk show_add=True %}
+        {% if user.is_superuser or v.added_by_id == user.id and not v.curated %}
+        <form method="post" action="{% url 'coach:video-delete' v.pk %}" class="mt-n2 mb-3">{% csrf_token %}
+            <button class="btn btn-link btn-sm text-danger p-0" type="submit">{% translate "Remove this video" %}</button></form>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">{% translate "No video yet for this exercise: find one below." %}</p>
+{% endif %}
+
+<div class="card mt-3"><div class="card-body">
+    <h5 class="card-title">{% translate "Add a video" %}</h5>
+    <form method="get" class="d-flex gap-2 mb-3">
+        <input type="search" name="q" value="{{ query|default:'' }}" class="form-control" placeholder="{% translate 'Search YouTube' %}">
+        <button class="btn btn-outline-primary" type="submit">{% translate "Search" %}</button>
+        {% if query is None %}<a class="btn btn-outline-secondary text-nowrap" href="?search=1">{% translate "Suggest videos" %}</a>{% endif %}
+    </form>
+    {% if results is not None %}
+        {% if results %}
+        <div class="row g-3">
+            {% for r in results %}
+            <div class="col-sm-6 col-lg-4">
+                {% include "coach/_video.html" with vid=r.id title=r.title channel=r.channel length=r.length exercise_id=exercise.pk show_add=True %}
+                <form method="post" action="{% url 'coach:video-add' exercise.pk %}" class="mt-n2 mb-3">{% csrf_token %}
+                    <input type="hidden" name="url" value="{{ r.id }}">
+                    <input type="hidden" name="language" value="{{ LANGUAGE_CODE|slice:':2' }}">
+                    <button class="btn btn-sm btn-success" type="submit">✓ {% translate "Use for this exercise" %}</button></form>
+            </div>
+            {% endfor %}
+        </div>
+        {% elif query %}
+        <p class="text-muted">{% translate "YouTube found nothing (or could not be reached). Paste a link instead." %}</p>
+        {% endif %}
+    {% endif %}
+    <form method="post" action="{% url 'coach:video-add' exercise.pk %}" class="row g-2 mt-1">
+        {% csrf_token %}
+        <div class="col-md-7"><input type="url" name="url" class="form-control" required placeholder="https://www.youtube.com/watch?v=…"></div>
+        <div class="col-md-3"><select name="language" class="form-select">
+            <option value="it" {% if LANGUAGE_CODE|slice:':2' == 'it' %}selected{% endif %}>{% translate "Italian" %}</option>
+            <option value="en" {% if LANGUAGE_CODE|slice:':2' != 'it' %}selected{% endif %}>{% translate "English" %}</option>
+            <option value="">{% translate "Other / no speech" %}</option></select></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">{% translate "Add link" %}</button></div>
+    </form>
+</div></div>
+{% endblock %}

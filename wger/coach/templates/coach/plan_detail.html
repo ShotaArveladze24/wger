@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block header %}<link rel="stylesheet" href="{% static 'coach/coach.css' %}"><script src="{% static 'coach/coach.js' %}" defer></script>{% endblock %}
+{% block title %}{{ plan.routine.name }}{% endblock %}
+{% block content %}
+{% with coach_tab='home' %}{% include "coach/_nav.html" %}{% endwith %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-primary" href="{{ routine_url }}">{% translate "Open the routine" %}</a>
+    <form method="post" action="{% url 'coach:plan-playlist' plan.pk %}">{% csrf_token %}
+        <button class="btn btn-outline-primary" type="submit">🎵 {% translate "Make a playlist with all the videos" %}</button></form>
+</div>
+<p class="text-muted" style="white-space: pre-line">{{ plan.routine.description }}</p>
+
+{% for d in days %}
+    {% if d.day.is_rest %}
+        <div class="coach-rest">{% translate "Rest day" %}</div>
+    {% else %}
+    <h4 class="mt-4">{{ d.day.name }}</h4>
+    <div class="list-group mb-3">
+        {% for r in d.rows %}
+        <div class="list-group-item coach-row">
+            <div class="coach-row-media">
+                {% if r.video %}
+                <button type="button" class="coach-thumb small" data-yt="{{ r.video.youtube_id }}" aria-label="{% translate 'Play video' %}">
+                    <img src="https://i.ytimg.com/vi/{{ r.video.youtube_id }}/mqdefault.jpg" alt="" loading="lazy"><span class="coach-play">▶</span></button>
+                {% elif r.image %}<img class="coach-pic" src="{{ r.image }}" alt="">{% endif %}
+            </div>
+            <div class="flex-grow-1">
+                <a class="fw-semibold" href="{% url 'coach:exercise' r.exercise.pk %}">{{ r.name }}</a>
+                <div>
+                    {% if r.sets %}<span class="badge bg-primary">{{ r.sets }} × {{ r.reps }}{% if r.seconds %} s{% endif %}</span>{% endif %}
+                    {% if r.rest %}<span class="badge bg-light text-dark">{% blocktranslate with s=r.rest %}rest {{ s }} s{% endblocktranslate %}</span>{% endif %}
+                    {% if r.rir is not None %}<span class="badge bg-light text-dark">RiR {{ r.rir }}</span>{% endif %}
+                </div>
+                {% if r.cues %}<ul class="small text-muted mb-0 mt-1">{% for c in r.cues %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endfor %}
+{% endblock %}

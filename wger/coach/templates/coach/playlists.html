@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block header %}<link rel="stylesheet" href="{% static 'coach/coach.css' %}">{% endblock %}
+{% block title %}{% translate "My playlists" %}{% endblock %}
+{% block content %}
+{% with coach_tab='playlists' %}{% include "coach/_nav.html" %}{% endwith %}
+{% if playlists %}
+<div class="row g-3 mb-4">
+    {% for p in playlists %}
+    <div class="col-sm-6 col-lg-4"><a class="card h-100 coach-ex" href="{% url 'coach:playlist' p.pk %}">
+        {% with first=p.items.first %}{% if first %}<img src="https://i.ytimg.com/vi/{{ first.youtube_id }}/mqdefault.jpg" alt="" loading="lazy">{% else %}<div class="coach-ex-noimg">🎵</div>{% endif %}{% endwith %}
+        <div class="card-body p-2"><div class="fw-semibold">{{ p.name }}</div>
+            <div class="small text-muted">{% blocktranslate count n=p.n %}{{ n }} video{% plural %}{{ n }} videos{% endblocktranslate %}</div></div></a></div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">{% translate "No playlist yet." %}</p>
+{% endif %}
+<div class="card"><div class="card-body">
+    <h5 class="card-title">{% translate "New playlist" %}</h5>
+    <form method="post" class="row g-2">{% csrf_token %}
+        <div class="col-md-4"><input name="name" class="form-control" maxlength="80" required placeholder="{% translate 'Name, e.g. Legs day' %}"></div>
+        <div class="col-md-6"><input name="description" class="form-control" maxlength="300" placeholder="{% translate 'Description (optional)' %}"></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">{% translate "Create" %}</button></div>
+    </form>
+</div></div>
+{% endblock %}

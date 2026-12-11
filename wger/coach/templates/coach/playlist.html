@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block header %}<link rel="stylesheet" href="{% static 'coach/coach.css' %}"><script src="{% static 'coach/coach.js' %}" defer></script>{% endblock %}
+{% block title %}{{ playlist.name }}{% endblock %}
+{% block content %}
+{% with coach_tab='playlists' %}{% include "coach/_nav.html" %}{% endwith %}
+{% if playlist.description %}<p class="text-muted">{{ playlist.description }}</p>{% endif %}
+{% if ids %}
+<div class="coach-player mb-3">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ ids.0 }}?rel=0{% if ids|length > 1 %}&amp;playlist={{ ids|slice:'1:'|join:',' }}{% endif %}"
+            title="{{ playlist.name }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+</div>
+<p><a href="https://www.youtube.com/watch_videos?video_ids={{ ids|join:',' }}" target="_blank" rel="noopener">{% translate "Open the whole playlist on YouTube" %} ↗</a></p>
+<ol class="list-group list-group-numbered mb-4">
+    {% for it in items %}
+    <li class="list-group-item d-flex align-items-center gap-2">
+        <img src="https://i.ytimg.com/vi/{{ it.youtube_id }}/default.jpg" width="80" alt="" loading="lazy">
+        <div class="flex-grow-1 small">
+            <div class="fw-semibold">{{ it.title|default:it.youtube_id }}</div>
+            <div class="text-muted">{{ it.channel }}{% if it.exercise %} · <a href="{% url 'coach:exercise' it.exercise.pk %}">{% translate "exercise" %}</a>{% endif %}</div>
+        </div>
+        <form method="post" action="{% url 'coach:playlist-item' it.pk %}" class="btn-group btn-group-sm">{% csrf_token %}
+            <button class="btn btn-outline-secondary" name="action" value="up" title="{% translate 'Move up' %}">↑</button>
+            <button class="btn btn-outline-secondary" name="action" value="down" title="{% translate 'Move down' %}">↓</button>
+            <button class="btn btn-outline-danger" name="action" value="remove" title="{% translate 'Remove' %}">✕</button>
+        </form>
+    </li>
+    {% endfor %}
+</ol>
+{% else %}
+<p class="text-muted">{% translate "This playlist is empty: add videos from an exercise page, or search below." %}</p>
+{% endif %}
+
+<div class="card mb-3"><div class="card-body">
+    <h5 class="card-title">{% translate "Add videos" %}</h5>
+    <form method="get" class="d-flex gap-2 mb-3">
+        <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="{% translate 'Search YouTube' %}">
+        <button class="btn btn-outline-primary" type="submit">{% translate "Search" %}</button>
+    </form>
+    {% if results is not None %}
+        {% if results %}
+        <div class="row g-2 mb-3">
+            {% for r in results %}
+            <div class="col-sm-6 col-lg-4">
+                <div class="card h-100"><img src="https://i.ytimg.com/vi/{{ r.id }}/mqdefault.jpg" alt="" loading="lazy" class="card-img-top">
+                    <div class="card-body p-2 small"><div class="fw-semibold">{{ r.title }}</div><div class="text-muted">{{ r.channel }} · {{ r.length }}</div>
+                        <form method="post" action="{% url 'coach:playlist-add' %}" class="mt-1">{% csrf_token %}
+                            <input type="hidden" name="playlist" value="{{ playlist.pk }}"><input type="hidden" name="video" value="{{ r.id }}">
+                            <input type="hidden" name="title" value="{{ r.title }}"><input type="hidden" name="channel" value="{{ r.channel }}">
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button class="btn btn-sm btn-success" type="submit">+ {% translate "Add" %}</button></form></div></div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted">{% translate "YouTube found nothing (or could not be reached). Paste a link instead." %}</p>
+        {% endif %}
+    {% endif %}
+    <form method="post" action="{% url 'coach:playlist-add' %}" class="d-flex gap-2">{% csrf_token %}
+        <input type="hidden" name="playlist" value="{{ playlist.pk }}">
+        <input type="url" name="video" class="form-control" required placeholder="https://www.youtube.com/watch?v=…">
+        <button class="btn btn-primary text-nowrap" type="submit">{% translate "Add link" %}</button>
+    </form>
+</div></div>
+
+<details class="mb-3"><summary>{% translate "Rename or delete" %}</summary>
+    <form method="post" class="row g-2 mt-2">{% csrf_token %}
+        <div class="col-md-4"><input name="name" class="form-control" value="{{ playlist.name }}" maxlength="80" required></div>
+        <div class="col-md-6"><input name="description" class="form-control" value="{{ playlist.description }}" maxlength="300"></div>
+        <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">{% translate "Save" %}</button></div>
+    </form>
+    <form method="post" action="{% url 'coach:playlist-delete' playlist.pk %}" class="mt-2" data-confirm="{% translate 'Delete this playlist?' %}">{% csrf_token %}
+        <button class="btn btn-outline-danger btn-sm" type="submit">{% translate "Delete playlist" %}</button></form>
+</details>
+{% endblock %}

@@ -93,3 +93,7 @@ venv-wger
 
 # macOS
 .DS_Store
+
+# Pineapple deployment (secrets)
+/.env
+/extras/pineapple/prod.env

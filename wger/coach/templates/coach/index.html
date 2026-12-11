@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block header %}<link rel="stylesheet" href="{% static 'coach/coach.css' %}"><script src="{% static 'coach/coach.js' %}" defer></script>{% endblock %}
+{% block title %}{% translate "Coach" %}{% endblock %}
+{% block content %}
+{% with coach_tab='home' %}{% include "coach/_nav.html" %}{% endwith %}
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><a class="coach-tile" href="{% url 'coach:plan-new' %}">
+        <span class="coach-tile-icon">📋</span><strong>{% translate "Create my plan" %}</strong>
+        <span>{% translate "A personal routine for beginners or intermediates, in one minute." %}</span></a></div>
+    <div class="col-md-4"><a class="coach-tile" href="{% url 'coach:exercises' %}">
+        <span class="coach-tile-icon">▶️</span><strong>{% translate "Exercise videos" %}</strong>
+        <span>{% blocktranslate count n=video_count %}{{ n }} YouTube video showing how to do the exercises.{% plural %}{{ n }} YouTube videos showing how to do the exercises.{% endblocktranslate %}</span></a></div>
+    <div class="col-md-4"><a class="coach-tile" href="{% url 'coach:playlists' %}">
+        <span class="coach-tile-icon">🎵</span><strong>{% translate "My playlists" %}</strong>
+        <span>{% translate "Collect YouTube videos to follow during your workouts." %}</span></a></div>
+</div>
+
+<h4>{% translate "My plans" %}</h4>
+{% if plans %}
+<ul class="list-group mb-4">
+    {% for p in plans %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <a href="{% url 'coach:plan' p.pk %}">{{ p.routine.name }}</a>
+        <span class="text-muted small">{{ p.routine.start|date:"SHORT_DATE_FORMAT" }} – {{ p.routine.end|date:"SHORT_DATE_FORMAT" }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">{% translate "No plan yet." %} <a href="{% url 'coach:plan-new' %}">{% translate "Create one now" %}</a></p>
+{% endif %}
+
+<h4>{% translate "My playlists" %}</h4>
+{% if playlists %}
+<ul class="list-group">
+    {% for p in playlists %}
+    <li class="list-group-item d-flex justify-content-between"><a href="{% url 'coach:playlist' p.pk %}">{{ p.name }}</a>
+        <span class="badge bg-secondary">{{ p.n }}</span></li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">{% translate "No playlist yet." %}</p>
+{% endif %}
+{% endblock %}
