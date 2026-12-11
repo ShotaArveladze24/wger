@@ -69,16 +69,17 @@ def _day_names():
     }
 
 
-def week_layout(days: int, level: str) -> list[str | None]:
+def week_layout(days: int, level: str, equipment: str = 'gym') -> list[str | None]:
     """Seven entries, Monday first: the kind of training day, or None for a rest day."""
     if days == 2:
         return ['A', None, None, 'B', None, None, None]
     if days == 3:
         return ['A', None, 'B', None, 'C', None, None]
+    # Beginners without equipment have too few easy upper-body exercises for split days: full body instead
+    if level == 'beginner' and (days == 5 or equipment == 'bodyweight'):
+        return ['A', 'B', None, 'C', 'A', None, None] if days == 4 else ['A', 'B', 'C', None, 'A', 'B', None]
     if days == 4:
         return ['U1', 'L1', None, 'U2', 'L2', None, None]
-    if level == 'beginner':
-        return ['A', 'B', None, 'C', 'A', None, None]
     return ['U1', 'L1', None, 'PUSH', 'PULL', 'LEGS', None]
 
 
@@ -131,25 +132,27 @@ class Picker:
         self.available = [e for e in EXERCISES if e['uuid'] in exercises_by_uuid]
         self.used: dict[str, int] = {}
 
-    def _candidates(self, pattern):
+    def _candidates(self, pattern, any_level):
         found = [e for e in self.available if e['pattern'] == pattern and e['equipment'] in self.equipment]
-        if self.level == 'beginner':
-            easy = [e for e in found if e['level'] == 1]
-            found = easy or found
+        if self.level == 'beginner' and not any_level:
+            found = [e for e in found if e['level'] == 1]
         return found
 
     def pick(self, pattern: str, taken_today: set) -> dict | None:
-        for p in [pattern] + FALLBACK.get(pattern, []):
-            options = [e for e in self._candidates(p) if e['key'] not in taken_today]
-            if options:
-                def score(e):
-                    equip_rank = self.equipment.index(e['equipment'])
-                    level_fit = 0 if (self.level == 'intermediate') == (e['level'] == 2) else 1
-                    return (self.used.get(e['key'], 0), equip_rank, level_fit, EXERCISES.index(e))
+        # Beginners get an easier movement of a related pattern (e.g. rows instead of pull-ups), never a hard one:
+        # a slot with nothing easy enough is left out.
+        for any_level in (False,) if self.level == 'beginner' else (False, True):
+            for p in [pattern] + FALLBACK.get(pattern, []):
+                options = [e for e in self._candidates(p, any_level) if e['key'] not in taken_today]
+                if options:
+                    def score(e):
+                        equip_rank = self.equipment.index(e['equipment'])
+                        level_fit = 0 if (self.level == 'intermediate') == (e['level'] == 2) else 1
+                        return (self.used.get(e['key'], 0), equip_rank, level_fit, EXERCISES.index(e))
 
-                choice = min(options, key=score)
-                self.used[choice['key']] = self.used.get(choice['key'], 0) + 1
-                return choice
+                    choice = min(options, key=score)
+                    self.used[choice['key']] = self.used.get(choice['key'], 0) + 1
+                    return choice
         return None
 
 
@@ -191,7 +194,7 @@ def create_plan(user, level: str, goal: str, equipment: str, days: int, weeks: i
     if len(by_uuid) < 10:
         raise LookupError('exercise database not synchronised')
 
-    layout = week_layout(days, level)
+    layout = week_layout(days, level, equipment)
     names = _day_names()
     start = datetime.date.today()
     routine = Routine.objects.create(
