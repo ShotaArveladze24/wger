@@ -83,7 +83,7 @@ def search(query: str, language: str = 'en', limit: int = 8) -> list[dict] | Non
     if hit is not None:
         return hit
     url = 'https://www.youtube.com/results?' + urllib.parse.urlencode(
-        {'search_query': query, 'hl': language, 'gl': 'IT' if language == 'it' else 'US'})
+        {'search_query': query, 'hl': language, 'gl': {'it': 'IT', 'es': 'ES'}.get(language, 'US')})
     headers = {'User-Agent': UA, 'Accept-Language': f'{language},en;q=0.8', 'Cookie': 'CONSENT=YES+1'}
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=15) as r:

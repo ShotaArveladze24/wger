@@ -44,6 +44,9 @@ msgstr "Italiano"
 msgid "English"
 msgstr "Inglese"
 
+msgid "Spanish"
+msgstr "Spagnolo"
+
 msgid "Other / no speech"
 msgstr "Altra lingua / senza parlato"
 

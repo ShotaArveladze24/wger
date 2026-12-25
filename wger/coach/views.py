@@ -13,6 +13,7 @@ from wger.exercises.models import Exercise, Translation
 
 from . import youtube
 from .catalogue import EXERCISES
+from .catalogue_es import SPANISH
 from .models import GeneratedPlan, Playlist, PlaylistItem, YoutubeVideo
 from .planner import DAYS, EQUIPMENT, GOALS, LEVELS, create_plan
 
@@ -28,8 +29,11 @@ def exercise_info(exercise: Exercise) -> dict:
     lang = _lang()
     entry = BY_UUID.get(str(exercise.uuid))
     if entry:
-        name = entry['it'] if lang == 'it' else entry['en']
-        cues = entry['cues_it'] if lang == 'it' else entry['cues_en']
+        if lang == 'es' and entry['key'] in SPANISH:
+            name, cues = SPANISH[entry['key']]
+        else:
+            name = entry['it'] if lang == 'it' else entry['en']
+            cues = entry['cues_it'] if lang == 'it' else entry['cues_en']
     else:
         translation = exercise.get_translation(lang)
         name = translation.name if translation else str(exercise.uuid)
@@ -40,10 +44,10 @@ def exercise_info(exercise: Exercise) -> dict:
 
 
 def videos_for(exercise: Exercise) -> list[YoutubeVideo]:
-    """The exercise's videos, those in the page language first."""
+    """The exercise's videos: those in the page language first, then the English ones."""
     lang = _lang()
     videos = list(exercise.youtube_videos.all())
-    videos.sort(key=lambda v: (v.language not in (lang, ''), not v.curated, v.id))
+    videos.sort(key=lambda v: (v.language not in (lang, ''), v.language != 'en', not v.curated, v.id))
     return videos
 
 

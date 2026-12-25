@@ -63,7 +63,8 @@
         <div class="col-md-7"><input type="url" name="url" class="form-control" required placeholder="https://www.youtube.com/watch?v=…"></div>
         <div class="col-md-3"><select name="language" class="form-select">
             <option value="it" {% if LANGUAGE_CODE|slice:':2' == 'it' %}selected{% endif %}>{% translate "Italian" %}</option>
-            <option value="en" {% if LANGUAGE_CODE|slice:':2' != 'it' %}selected{% endif %}>{% translate "English" %}</option>
+            <option value="en" {% if LANGUAGE_CODE|slice:':2' != 'it' and LANGUAGE_CODE|slice:':2' != 'es' %}selected{% endif %}>{% translate "English" %}</option>
+            <option value="es" {% if LANGUAGE_CODE|slice:':2' == 'es' %}selected{% endif %}>{% translate "Spanish" %}</option>
             <option value="">{% translate "Other / no speech" %}</option></select></div>
         <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">{% translate "Add link" %}</button></div>
     </form>
